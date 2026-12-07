@@ -1213,7 +1213,8 @@ bool CMUSHclientDoc::ProcessOneAliasSequence (const CString strCurrentLine,
             strSendText, 
             alias_item->bOmitFromOutput,
             alias_item->bOmitFromLog,
-            TFormat ("Alias: %s", (LPCTSTR) alias_item->strLabel),
+            TFormat ("Alias: %s", (LPCTSTR) (alias_item->strLabel.IsEmpty () ?
+                                             alias_item->name : alias_item->strLabel)),
             alias_item->strVariable,
             strExtraOutput);
     // display any stuff sent to output window
@@ -1243,7 +1244,8 @@ bool CMUSHclientDoc::ExecuteAliasScript (CAlias * alias_item,
 
     CString strType = "alias";
     CString strReason =  TFormat ("processing alias \"%s\"", 
-                                  (LPCTSTR) alias_item->strLabel);
+                                  (LPCTSTR) (alias_item->strLabel.IsEmpty () ?
+                                             alias_item->name : alias_item->strLabel));
 
     // get unlabelled alias's internal name
     const char * pLabel = alias_item->strLabel;

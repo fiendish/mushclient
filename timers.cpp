@@ -241,7 +241,7 @@ CmcDateTimeSpan tsOneDay (1, 0, 0, 0);
             timer_item->strContents, 
             timer_item->bOmitFromOutput, // omit from output
             timer_item->bOmitFromLog,    // omit from log
-            TFormat ("Timer: %s", (LPCTSTR) timer_item->strLabel),
+            TFormat ("Timer: %s", (LPCTSTR) strTimerLabel),
             timer_item->strVariable,
             strExtraOutput
             );
@@ -264,8 +264,7 @@ CmcDateTimeSpan tsOneDay (1, 0, 0, 0);
       {
       
       CString strType = "timer";
-      CString strReason =  TFormat ("processing timer \"%s\"", 
-                                    (LPCTSTR) timer_item->strLabel);
+      CString strReason =  TFormat ("processing timer \"%s\"", (LPCTSTR) strTimerLabel);
 
       // get unlabelled timer's internal name
       const char * pLabel = strTimerLabel;

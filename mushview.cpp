@@ -5983,7 +5983,8 @@ ASSERT_VALID(pDoc);
 
           CString strType = "alias";
           CString strReason =  TFormat ("processing alias \"%s\"", 
-                                        (LPCTSTR) pAlias->strLabel);
+                                        (LPCTSTR) (pAlias->strLabel.IsEmpty () ?
+                                                   pAlias->name : pAlias->strLabel));
 
       if (pDoc->GetScriptEngine () && pDoc->GetScriptEngine ()->IsLua ())
             {
@@ -6054,7 +6055,8 @@ ASSERT_VALID(pDoc);
               strAction, 
               pAlias->bOmitFromOutput,
               pAlias->bOmitFromLog,
-              TFormat ("Alias: %s", (LPCTSTR) pAlias->strLabel),
+              TFormat ("Alias: %s", (LPCTSTR) (pAlias->strLabel.IsEmpty () ?
+                                               pAlias->name : pAlias->strLabel)),
               pAlias->strVariable,
               strExtraOutput
               );

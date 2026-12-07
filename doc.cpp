@@ -3649,7 +3649,9 @@ void CMUSHclientDoc::ExecuteTriggerScript (CTrigger * trigger_item,
 
   CString strType = "trigger";
   CString strReason =  TFormat ("processing trigger \"%s\" when matching line: \"%s\"", 
-                            (LPCTSTR) trigger_item->strLabel, (LPCTSTR) strCurrentLine);
+                            (LPCTSTR) (trigger_item->strLabel.IsEmpty () ?
+                                       trigger_item->trigger : trigger_item->strLabel),
+                            (LPCTSTR) strCurrentLine);
 
   // get unlabelled trigger's internal name
   const char * pLabel = trigger_item->strLabel;
