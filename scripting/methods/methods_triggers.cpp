@@ -314,7 +314,7 @@ CTrigger * trigger_item;
   trigger_item->bEnabled = Enabled != 0;                // set enabled flag
   trigger_item->nUpdateNumber   = App.GetUniqueNumber ();   // for concurrency checks
 
-  if (!m_CurrentPlugin) // plugin mods don't really count
+  if (!m_CurrentPlugin && !trigger_item->bTemporary)
     SetModifiedFlag (TRUE);   // document has changed
   return eOK;
 }     // end of CMUSHclientDoc::EnableTrigger
